@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Factory: pipeline (exemplo)</title>
+<style>
+  :root { --ink:#1b2430; --muted:#6b7686; --line:#dfe4ea; --bg:#f6f8fa;
+          --ok:#1f7a4d; --okbg:#e7f5ee; --run:#1f4e9a; --runbg:#e8f0fc;
+          --warn:#a15c00; --warnbg:#fff4e0; --wait:#6b7686; --waitbg:#f0f2f5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:16px 24px;
+           display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; }
+  .tag { font-size:12px; color:var(--muted); background:var(--waitbg); padding:4px 8px; border-radius:6px; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px; display:grid; gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h2 { font-size:14px; margin:0 0 12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .stations { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+  .st { border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .st .n { font-size:11px; color:var(--muted); }
+  .st .t { font-weight:600; margin:4px 0 8px; }
+  .pill { display:inline-block; font-size:12px; padding:3px 8px; border-radius:999px; }
+  .ok { color:var(--ok); background:var(--okbg); }
+  .run { color:var(--run); background:var(--runbg); }
+  .warn { color:var(--warn); background:var(--warnbg); }
+  .wait { color:var(--wait); background:var(--waitbg); }
+  .gates { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+  .gate { display:flex; justify-content:space-between; align-items:center; border:1px solid var(--line);
+          border-radius:8px; padding:10px 12px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
+  .metrics { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+  .m { border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .m .v { font-size:22px; font-weight:700; }
+  .m .l { font-size:12px; color:var(--muted); }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:8px 0 24px; }
+  @media (max-width:760px){ .stations, .metrics { grid-template-columns:1fr 1fr; } .gates { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Software Factory · pipeline</h1>
+  <span class="tag">Dados de exemplo, não são reais</span>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Estações do trabalho</h2>
+    <div class="stations">
+      <div class="st"><div class="n">01 · Isolar</div><div class="t">Worktree própria</div><span class="pill ok">Concluída</span></div>
+      <div class="st"><div class="n">02 · Construir</div><div class="t">Pedido e implementação</div><span class="pill run">Em execução</span></div>
+      <div class="st"><div class="n">03 · Provar</div><div class="t">Vermelho antes, verde depois</div><span class="pill wait">Pendente</span></div>
+      <div class="st"><div class="n">04 · Entregar</div><div class="t">Aprovação humana</div><span class="pill warn">Aguardando aprovação</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Gates do trabalho em curso</h2>
+    <div class="gates">
+      <div class="gate">Prova (teste antes e depois) <span class="pill ok">Aprovado</span></div>
+      <div class="gate">Risco (classificação) <span class="pill warn">Médio</span></div>
+      <div class="gate">Revisão externa (nota 1 a 5) <span class="pill run">4 de 5</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Aprovações pendentes</h2>
+    <table>
+      <thead><tr><th>PR</th><th>Repositório</th><th>Risco</th><th>Aprovador</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>#1 (exemplo)</td><td>exemplo/repositorio</td><td>Médio</td><td>Aprovador</td><td><span class="pill warn">Aguardando</span></td></tr>
+        <tr><td>#2 (exemplo)</td><td>exemplo/repositorio</td><td>Alto</td><td>Dono técnico</td><td><span class="pill wait">Na fila</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Indicadores (seção 7 do rascunho)</h2>
+    <div class="metrics">
+      <div class="m"><div class="v">—</div><div class="l">Lead time do pedido (dias)</div></div>
+      <div class="m"><div class="v">—</div><div class="l">Intervenções por mudança</div></div>
+      <div class="m"><div class="v">—</div><div class="l">Merge sobre iniciadas</div></div>
+      <div class="m"><div class="v">—</div><div class="l">Desfeitas em até X dias</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:12px 0 0">Sem valores até a Fase 0 (baseline) ser medida.</p>
+  </section>
+
+</main>
+
+<footer>Página de referência. Os números e nomes são exemplos.</footer>
+</body>
+</html>
