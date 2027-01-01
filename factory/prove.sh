@@ -6,6 +6,7 @@ set -uo pipefail
 
 t="${1:?uso: prove.sh <arquivo-de-teste>}"
 CMD="${TEST_CMD:-python3 -m pytest -q}"
+logs=$(mktemp -d)  # logs fora da worktree, para não entrar no commit
 
 [ -f "$t" ] || { echo "REFUSED: teste não existe: $t"; exit 1; }
 
@@ -15,11 +16,11 @@ git worktree add -q --detach "$old" "$base"
 mkdir -p "$old/$(dirname "$t")"
 cp "$t" "$old/$t"
 
-(cd "$old" && bash -c "$CMD \"$t\"" > before.txt 2>&1); before=$?
+(cd "$old" && bash -c "$CMD \"$t\"" > "$logs/before.txt" 2>&1); before=$?
 git worktree remove --force "$old"
 rm -rf "$old"
 
-bash -c "$CMD \"$t\"" > after.txt 2>&1; after=$?
+bash -c "$CMD \"$t\"" > "$logs/after.txt" 2>&1; after=$?
 
 if [ "$before" -eq 0 ]; then
   echo "REFUSED: teste passa sem a sua mudança (não prova nada)"; exit 1
@@ -27,4 +28,4 @@ fi
 if [ "$after" -ne 0 ]; then
   echo "REFUSED: teste ainda falha com a sua mudança"; exit 1
 fi
-echo "PROVED: vermelho antes, verde depois"
+echo "PROVED: vermelho antes, verde depois (logs em $logs)"
